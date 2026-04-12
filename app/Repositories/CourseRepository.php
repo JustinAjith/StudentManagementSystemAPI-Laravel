@@ -15,7 +15,12 @@ class CourseRepository
     public function getAll()
     {
         // return $this->course->all();
-        return $this->course->orderBy("id","desc")->get();
+        return $this->course->orderBy("id", "desc")->get();
+    }
+
+    public function getById($id)
+    {
+        return $this->course->findOrFail($id);
     }
 
     public function create(array $data)
@@ -25,13 +30,14 @@ class CourseRepository
 
     public function update(int $id, array $data)
     {
-        $course = $this->course->find($id);
+        $course = $this->getById($id);
         $course->update($data);
         return $course;
     }
 
     public function destroy(int $id)
     {
-        return $this->course->destroy($id);
+        $course = $this->getById($id);
+        return $course->delete();
     }
 }
